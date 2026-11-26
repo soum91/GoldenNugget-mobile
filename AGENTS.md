@@ -25,3 +25,7 @@ Every release must document specific verified changes since the preceding releas
 
 ## Universal diagnostic export contract
 Every generated diagnostic/log report requires Copy with clipboard read-back verification where supported and visible success/failure, native Share, native Save as plain `.txt` using the Files picker (`fileExporter` or `UIDocumentPickerViewController` on iOS), and selectable full report text as fallback. Never rely on a silent clipboard-only button. Include actual app/build version, device/OS and actionable return/error codes, while redacting secrets. Verify by pasting into another app and exercising Share/Files on a signed device; otherwise explicitly mark unverified.
+
+## Mandatory file picker / import policy (release-blocking)
+
+Every file picker, browser, import, export, signing or upload workflow in this repository **MUST** comply with [MANDATORY_FILE_PICKER.md](https://github.com/soum91/tweaks/blob/main/MANDATORY_FILE_PICKER.md). This covers future apps and all platforms. Files must be selectable with a real tap, return to the caller, copy safely to app-owned storage, complete the import and give visible success/error. Real-device end-to-end testing is required before claiming success. Merely opening Files or compiling is insufficient. Preserve existing project policies. Codex and Claude must propagate this rule to new app repositories.
